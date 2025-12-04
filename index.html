@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Booking App UI Kit - Setup Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .step h4 {
+            display: inline-block;
+            color: #333;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .step p {
+            margin-left: 40px;
+            color: #555;
+        }
+        
+        code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .info {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .requirements {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .requirements ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .requirements li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .file-structure {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+        
+        .file-structure .folder {
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .file-structure .file {
+            color: #28a745;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 Appointment Booking App UI Kit</h1>
+            <p>Flutter Setup & Installation Guide</p>
+        </header>
+        
+        <div class="content">
+            <div class="toc">
+                <h3>📑 Table of Contents</h3>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#prerequisites">Prerequisites</a></li>
+                    <li><a href="#installation">Installation & Setup</a></li>
+                    <li><a href="#customization">Customization Guide</a></li>
+                    <li><a href="#file-structure">File Structure</a></li>
+                    <li><a href="#device-compatibility">Device Compatibility</a></li>
+                    <li><a href="#deployment">Deployment</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                </ul>
+            </div>
+            
+            <div class="section" id="overview">
+                <h2>📋 Overview</h2>
+                <p>This is a complete <strong>Flutter UI Kit</strong> for building appointment booking applications. It includes 40+ pre-built screens, modern design, and clean architecture.</p>
+                
+                <div class="info">
+                    <strong>⚠️ Important:</strong> This is a UI Kit template. It includes all UI screens and components but <strong>no backend integration</strong>. You'll need to connect your own API, authentication, and payment systems.
+                </div>
+                
+                <div class="success">
+                    <strong>✅ What's Included:</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>40+ pre-built screens</li>
+                        <li>Complete UI components</li>
+                        <li>Demo data for testing</li>
+                        <li>Light theme support</li>
+                        <li>Responsive layouts</li>
+                        <li>All assets (60+ icons, 17 category graphics, demo images)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section" id="prerequisites">
+                <h2>🔧 Prerequisites</h2>
+                
+                <div class="requirements">
+                    <h3>Required Software</h3>
+                    <ul>
+                        <li><strong>Flutter SDK</strong> version 3.0.0 or higher</li>
+                        <li><strong>Dart SDK</strong> (bundled with Flutter)</li>
+                        <li><strong>Android Studio</strong> or <strong>VS Code</strong> with Flutter extensions</li>
+                        <li><strong>Xcode</strong> (for iOS development on macOS only)</li>
+                        <li><strong>CocoaPods</strong> (for iOS, install via: <code>sudo gem install cocoapods</code>)</li>
+                    </ul>
+                </div>
+                
+                <h3>Verify Flutter Installation</h3>
+                <p>Before proceeding, verify your Flutter installation:</p>
+                <pre><code>flutter doctor</code></pre>
+                <p>Make sure all required components are installed and configured correctly.</p>
+            </div>
+            
+            <div class="section" id="installation">
+                <h2>🚀 Installation & Setup</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h4>Extract Files</h4>
+                    <p>Extract the downloaded package to your desired location on your computer.</p>
+                    <pre><code># Example location
+cd ~/Projects
+unzip appointment-booking-ui-kit-flutter.zip
+cd appointment_booking_app</code></pre>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h4>Install Dependencies</h4>
+                    <p>Navigate to the project directory and install all required Flutter packages:</p>
+                    <pre><code>cd appointment_booking_app
+flutter pub get</code></pre>
+                    <p>This will download and install all dependencies listed in <code>pubspec.yaml</code>.</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h4>iOS Setup (macOS only)</h4>
+                    <p>If you're developing for iOS, install CocoaPods dependencies:</p>
+                    <pre><code>cd ios
+pod install
+cd ..</code></pre>
+                    <div class="warning">
+                        <strong>Note:</strong> iOS development requires macOS and Xcode. Skip this step if you're only developing for Android.
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <h4>Run the App</h4>
+                    <p>Run the application on your device or emulator:</p>
+                    <pre><code>flutter run</code></pre>
+                    <p>The app will launch with demo data. All screens are accessible and functional for UI demonstration.</p>
+                </div>
+                
+                <div class="step">
+                    <span class="step-number">5</span>
+                    <h4>Verify Installation</h4>
+                    <p>Check that everything is set up correctly:</p>
+                    <pre><code>flutter doctor
+flutter pub get
+flutter analyze</code></pre>
+                    <p>All commands should complete without errors.</p>
+                </div>
+            </div>
+            
+            <div class="section" id="customization">
+                <h2>🎨 Customization Guide</h2>
+                
+                <h3>Change App Colors</h3>
+                <div class="step">
+                    <h4>Primary Colors</h4>
+                    <p>Edit <code>lib/core/values/app_colors.dart</code>:</p>
+                    <pre><code>static const kPrimaryColor = Color(0xff133960); // Your primary color
+static const primaryColor = Color(0xff1d2a3a); // Secondary color</code></pre>
+                </div>
+                
+                <h3>Replace Demo Data</h3>
+                <div class="step">
+                    <h4>Update Demo Data</h4>
+                    <p>Edit <code>lib/demo_data/Demo_data.dart</code> or replace with API calls in controllers:</p>
+                    <ul>
+                        <li><code>categoriesList</code> - Category data</li>
+                        <li><code>appointmentList</code> - Appointment samples</li>
+                        <li><code>specialistList</code> - Specialist profiles</li>
+                        <li><code>nearbyCentersList</code> - Nearby centers</li>
+                        <li><code>walletHistoryList</code> - Transaction history</li>
+                    </ul>
+                </div>
+                
+                <h3>Modify Screens</h3>
+                <div class="step">
+                    <h4>Screen Structure</h4>
+                    <p>Each screen is in <code>lib/screens/[feature]/</code>:</p>
+                    <ul>
+                        <li><code>[feature]_screen.dart</code> - UI layout</li>
+                        <li><code>[feature]_controller.dart</code> - Business logic</li>
+                        <li><code>widgets/</code> - Feature-specific widgets</li>
+                    </ul>
+                </div>
+                
+                <h3>Add Your Backend</h3>
+                <div class="step">
+                    <h4>Backend Integration Steps</h4>
+                    <ol>
+                        <li>Create API service in <code>lib/network/</code> (structure provided)</li>
+                        <li>Update controllers to call your APIs</li>
+                        <li>Replace demo data with real API responses</li>
+                        <li>Implement authentication logic</li>
+                        <li>Add payment gateway integration</li>
+                    </ol>
+                </div>
+                
+                <h3>Update App Icon & Name</h3>
+                <div class="step">
+                    <h4>Android</h4>
+                    <ul>
+                        <li>Replace icons in <code>android/app/src/main/res/mipmap-*/</code></li>
+                        <li>Update app name in <code>android/app/src/main/AndroidManifest.xml</code>:
+                            <pre><code>&lt;application
+    android:label="Your App Name"
+    ...</code></pre>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <h4>iOS</h4>
+                    <ul>
+                        <li>Update icons in <code>ios/Runner/Assets.xcassets/AppIcon.appiconset/</code></li>
+                        <li>Update app name in <code>ios/Runner/Info.plist</code>:
+                            <pre><code>&lt;key&gt;CFBundleName&lt;/key&gt;
+&lt;string&gt;Your App Name&lt;/string&gt;</code></pre>
+                        </li>
+                    </ul>
+                </div>
+                
+                <h3>Update App Package Name</h3>
+                <div class="step">
+                    <h4>Android Package Name</h4>
+                    <p>Update in <code>android/app/build.gradle.kts</code>:</p>
+                    <pre><code>android {
+    namespace = "com.yourcompany.appointmentbooking"
+    ...
+}</code></pre>
+                </div>
+                
+                <div class="step">
+                    <h4>iOS Bundle Identifier</h4>
+                    <p>Update in <code>ios/Runner.xcodeproj/project.pbxproj</code> or Xcode:</p>
+                    <pre><code>PRODUCT_BUNDLE_IDENTIFIER = com.yourcompany.appointmentbooking</code></pre>
+                </div>
+            </div>
+            
+            <div class="section" id="file-structure">
+                <h2>📦 File Structure</h2>
+                <div class="file-structure">
+<span class="folder">appointment_booking_app/</span><br>
+├── <span class="folder">android/</span>              # Android platform files<br>
+│   ├── <span class="folder">app/</span>               # Android app configuration<br>
+│   │   ├── <span class="folder">src/</span>          # Source files<br>
+│   │   └── <span class="file">build.gradle.kts</span> # Build configuration<br>
+│   └── <span class="file">build.gradle.kts</span>    # Project build file<br>
+├── <span class="folder">ios/</span>                  # iOS platform files<br>
+│   ├── <span class="folder">Runner/</span>          # iOS app files<br>
+│   └── <span class="file">Podfile</span>            # CocoaPods dependencies<br>
+├── <span class="folder">lib/</span>                  # Main application code<br>
+│   ├── <span class="folder">bindings/</span>        # Dependency injection<br>
+│   ├── <span class="folder">core/</span>            # Core utilities<br>
+│   │   ├── <span class="folder">dialogs/</span>    # Reusable dialogs<br>
+│   │   ├── <span class="folder">utils/</span>      # Helper functions<br>
+│   │   ├── <span class="folder">values/</span>    # Colors, themes, images<br>
+│   │   └── <span class="folder">widgets/</span>    # Reusable widgets<br>
+│   ├── <span class="folder">data/</span>            # Data models<br>
+│   ├── <span class="folder">demo_data/</span>       # Demo data<br>
+│   ├── <span class="folder">localization/</span>    # Localization files<br>
+│   ├── <span class="folder">routes/</span>          # Routing configuration<br>
+│   └── <span class="folder">screens/</span>         # UI screens (40+)<br>
+│       └── <span class="folder">[feature]/</span>   # Feature-based organization<br>
+├── <span class="folder">assets/</span>              # Images, icons, fonts<br>
+│   ├── <span class="folder">categories/</span>     # Category icons (17)<br>
+│   ├── <span class="folder">icons/</span>          # UI icons (60+)<br>
+│   └── <span class="folder">images/</span>         # Demo images<br>
+├── <span class="file">pubspec.yaml</span>         # Dependencies<br>
+├── <span class="file">README.md</span>           # Documentation<br>
+└── <span class="file">SETUP_GUIDE.html</span>    # This file<br>
+                </div>
+            </div>
+            
+            <div class="section" id="device-compatibility">
+                <h2>📱 Device Compatibility</h2>
+                
+                <div class="success">
+                    <h3>Supported Platforms</h3>
+                    <ul>
+                        <li><strong>Android:</strong> All devices running Android 5.0 (API 21) and above</li>
+                        <li><strong>iOS:</strong> iPhone and iPad running iOS 11.0 and above</li>
+                        <li><strong>Tablets:</strong> Optimized for both phones and tablets</li>
+                        <li><strong>Screen Sizes:</strong> Responsive design works on all screen sizes</li>
+                    </ul>
+                </div>
+                
+                <h3>Minimum Requirements</h3>
+                <div class="requirements">
+                    <ul>
+                        <li>Android: API Level 21 (Android 5.0 Lollipop)</li>
+                        <li>iOS: iOS 11.0 or later</li>
+                        <li>RAM: 2GB minimum (recommended 4GB+)</li>
+                        <li>Storage: 50MB for app installation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section" id="deployment">
+                <h2>🚀 Deployment</h2>
+                
+                <h3>Android Deployment</h3>
+                
+                <div class="step">
+                    <h4>Step 1: Generate Keystore</h4>
+                    <p>Create a keystore file for signing your app:</p>
+                    <pre><code>keytool -genkey -v -keystore ~/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload</code></pre>
+                    <p>Save the keystore file securely and note down the password and alias.</p>
+                </div>
+                
+                <div class="step">
+                    <h4>Step 2: Configure Signing</h4>
+                    <p>Create <code>android/key.properties</code> file:</p>
+                    <pre><code>storePassword=your_keystore_password
+keyPassword=your_key_password
+keyAlias=upload
+storeFile=/path/to/upload-keystore.jks</code></pre>
+                </div>
+                
+                <div class="step">
+                    <h4>Step 3: Update build.gradle</h4>
+                    <p>Update <code>android/app/build.gradle.kts</code> to use the keystore:</p>
+                    <pre><code>android {
+    ...
+    signingConfigs {
+        create("release") {
+            val keystorePropertiesFile = rootProject.file("key.properties")
+            val keystoreProperties = Properties()
+            keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+            keyAlias = keystoreProperties["keyAlias"] as String
+            keyPassword = keystoreProperties["keyPassword"] as String
+            storeFile = file(keystoreProperties["storeFile"] as String)
+            storePassword = keystoreProperties["storePassword"] as String
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+}</code></pre>
+                </div>
+                
+                <div class="step">
+                    <h4>Step 4: Build Release APK</h4>
+                    <p>Build the release APK:</p>
+                    <pre><code>flutter build apk --release</code></pre>
+                    <p>The APK will be generated at: <code>build/app/outputs/flutter-apk/app-release.apk</code></p>
+                </div>
+                
+                <div class="step">
+                    <h4>Step 5: Build App Bundle (for Play Store)</h4>
+                    <p>Build the App Bundle for Google Play Store:</p>
+                    <pre><code>flutter build appbundle --release</code></pre>
+                    <p>The AAB will be generated at: <code>build/app/outputs/bundle/release/app-release.aab</code></p>
+                </div>
+                
+                <h3>iOS Deployment</h3>
+                
+                <div class="step">
+                    <h4>Step 1: Configure Xcode</h4>
+                    <ol>
+                        <li>Open <code>ios/Runner.xcworkspace</code> in Xcode</li>
+                        <li>Select the Runner target</li>
+                        <li>Go to "Signing & Capabilities"</li>
+                        <li>Select your development team</li>
+                        <li>Update Bundle Identifier if needed</li>
+                    </ol>
+                </div>
+                
+                <div class="step">
+                    <h4>Step 2: Update Version</h4>
+                    <p>Update version in <code>pubspec.yaml</code>:</p>
+                    <pre><code>version: 1.0.0+1</code></pre>
+                    <p>Format: <code>version: MAJOR.MINOR.PATCH+BUILD_NUMBER</code></p>
+                </div>
+                
+                <div class="step">
+                    <h4>Step 3: Build iOS App</h4>
+                    <p>Build the iOS app:</p>
+                    <pre><code>flutter build ios --release</code></pre>
+                </div>
+                
+                <div class="step">
+                    <h4>Step 4: Archive in Xcode</h4>
+                    <ol>
+                        <li>Open <code>ios/Runner.xcworkspace</code> in Xcode</li>
+                        <li>Select "Any iOS Device" or a connected device</li>
+                        <li>Go to Product → Archive</li>
+                        <li>Wait for the archive to complete</li>
+                        <li>Click "Distribute App"</li>
+                        <li>Follow the App Store Connect wizard</li>
+                    </ol>
+                </div>
+                
+                <h3>Pre-Deployment Checklist</h3>
+                <div class="warning">
+                    <strong>Before deploying, ensure:</strong>
+                    <ul style="margin-top: 10px;">
+                        <li>✅ App name is updated in AndroidManifest.xml and Info.plist</li>
+                        <li>✅ App icon is replaced with your branding</li>
+                        <li>✅ Package name/Bundle ID is unique</li>
+                        <li>✅ Version number is updated</li>
+                        <li>✅ All demo data is replaced or removed</li>
+                        <li>✅ API endpoints are configured (if backend is ready)</li>
+                        <li>✅ Permissions are properly declared</li>
+                        <li>✅ Privacy policy URL is added (if required)</li>
+                        <li>✅ App is tested on multiple devices</li>
+                        <li>✅ Release build is tested thoroughly</li>
+                    </ul>
+                </div>
+                
+                <h3>Google Play Store Submission</h3>
+                <div class="step">
+                    <h4>Requirements</h4>
+                    <ul>
+                        <li>Google Play Developer account ($25 one-time fee)</li>
+                        <li>App Bundle (.aab file)</li>
+                        <li>App screenshots (phone and tablet)</li>
+                        <li>App icon (512x512px)</li>
+                        <li>Feature graphic (1024x500px)</li>
+                        <li>Privacy policy URL (if app collects user data)</li>
+                        <li>App description and metadata</li>
+                    </ul>
+                </div>
+                
+                <h3>Apple App Store Submission</h3>
+                <div class="step">
+                    <h4>Requirements</h4>
+                    <ul>
+                        <li>Apple Developer account ($99/year)</li>
+                        <li>App archive (.ipa file)</li>
+                        <li>App screenshots (various device sizes)</li>
+                        <li>App icon (1024x1024px)</li>
+                        <li>Privacy policy URL (required)</li>
+                        <li>App description and metadata</li>
+                        <li>Age rating information</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section" id="troubleshooting">
+                <h2>🔍 Troubleshooting</h2>
+                
+                <h3>Common Issues & Solutions</h3>
+                
+                <div class="step">
+                    <h4>Issue: "flutter: command not found"</h4>
+                    <p><strong>Solution:</strong> Add Flutter to your PATH environment variable.</p>
+                    <ul>
+                        <li><strong>Windows:</strong> Add Flutter bin directory to System PATH</li>
+                        <li><strong>macOS/Linux:</strong> Add to <code>~/.bashrc</code> or <code>~/.zshrc</code>:
+                            <pre><code>export PATH="$PATH:/path/to/flutter/bin"</code></pre>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <h4>Issue: "Error: CocoaPods not installed" (iOS)</h4>
+                    <p><strong>Solution:</strong> Install CocoaPods:</p>
+                    <pre><code>sudo gem install cocoapods</code></pre>
+                </div>
+                
+                <div class="step">
+                    <h4>Issue: Build errors or dependency conflicts</h4>
+                    <p><strong>Solution:</strong> Clean and rebuild:</p>
+                    <pre><code>flutter clean
+flutter pub get
+flutter run</code></pre>
+                </div>
+                
+                <div class="step">
+                    <h4>Issue: "No devices found"</h4>
+                    <p><strong>Solution:</strong></p>
+                    <ul>
+                        <li>For Android: Start an emulator from Android Studio or connect a device via USB</li>
+                        <li>For iOS: Start a simulator from Xcode or connect an iOS device</li>
+                        <li>Verify with: <code>flutter devices</code></li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <h4>Issue: Missing assets or images not showing</h4>
+                    <p><strong>Solution:</strong> Ensure assets are properly declared in <code>pubspec.yaml</code> and run:</p>
+                    <pre><code>flutter pub get
+flutter clean
+flutter run</code></pre>
+                </div>
+                
+                <div class="step">
+                    <h4>Issue: Gradle build failed (Android)</h4>
+                    <p><strong>Solution:</strong></p>
+                    <ul>
+                        <li>Update Android SDK and build tools</li>
+                        <li>Check <code>android/build.gradle.kts</code> for correct versions</li>
+                        <li>Run: <code>cd android && ./gradlew clean</code></li>
+                    </ul>
+                </div>
+                
+                <div class="step">
+                    <h4>Issue: Pod install failed (iOS)</h4>
+                    <p><strong>Solution:</strong></p>
+                    <ul>
+                        <li>Update CocoaPods: <code>sudo gem install cocoapods</code></li>
+                        <li>Clean pods: <code>cd ios && rm -rf Pods Podfile.lock</code></li>
+                        <li>Reinstall: <code>pod install</code></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>📚 Additional Resources</h2>
+                <ul>
+                    <li><strong>Flutter Documentation:</strong> <a href="https://flutter.dev/docs" target="_blank">https://flutter.dev/docs</a></li>
+                    <li><strong>Dart Documentation:</strong> <a href="https://dart.dev/guides" target="_blank">https://dart.dev/guides</a></li>
+                    <li><strong>GetX Package:</strong> <a href="https://pub.dev/packages/get" target="_blank">https://pub.dev/packages/get</a></li>
+                    <li><strong>Flutter Deployment Guide:</strong> <a href="https://flutter.dev/docs/deployment" target="_blank">https://flutter.dev/docs/deployment</a></li>
+                    <li><strong>Google Play Console:</strong> <a href="https://play.google.com/console" target="_blank">https://play.google.com/console</a></li>
+                    <li><strong>App Store Connect:</strong> <a href="https://appstoreconnect.apple.com" target="_blank">https://appstoreconnect.apple.com</a></li>
+                    <li><strong>Project README:</strong> See <code>README.md</code> for detailed information</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p><strong>Appointment Booking App UI Kit</strong> - Flutter</p>
+            <p>Version 1.0.0 | Last Updated: 2024</p>
+            <p style="margin-top: 10px; font-size: 0.9em; color: #999;">
+                This is a UI Kit template. Backend integration, authentication, and payment systems need to be implemented separately.
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
